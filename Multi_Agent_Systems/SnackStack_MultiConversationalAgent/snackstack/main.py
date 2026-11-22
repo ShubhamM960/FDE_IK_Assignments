@@ -86,6 +86,9 @@ class SnackStackAssistant:
         _, text = self.recorder.record_and_transcribe(duration)
         if not text:
             return "", "Sorry, I didn't catch that. Please try again."
+        if text.lower().strip() in ("goodbye", "bye", "quit", "exit", "thank you"):
+                self.speaker.speak("Goodbye! Have a great day.")
+                break
         return text, self.ask(text, voice_input=True)
 
 
